@@ -9,6 +9,7 @@ import {bbox as bboxStrategy} from 'ol/loadingstrategy';
 import { TileWMS } from 'ol/source';
 
 import subwayLinesLayer from './layers/subwayLinesLayer.js';
+import subwayStationsSource from './layers/subwayStationsLayer.js';
 
 const map = new Map({
   target: 'map',          // 지도를 렌더링할 DOM 요소의 id ("map")
@@ -17,6 +18,7 @@ const map = new Map({
       source: new OSM(),   // 타일 소스로 OpenStreetMap(OSM) 사용
     }),
     subwayLinesLayer,
+    subwayStationsSource
   ],
   view: new View({
     projection : 'EPSG:4326', // 재투영
