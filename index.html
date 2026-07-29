@@ -10,17 +10,40 @@
 
   <body>
 
-    <div id="layer-panel">
-      <h3>레이어</h3>
-      <button type="button" class="layer-toggle active" data-layer="subwayLines">
-        <span class="dot"></span>지하철 노선
-      </button>
-      <button type="button" class="layer-toggle active" data-layer="subwayStations">
-        <span class="dot "></span>지하철 역
-      </button>
-      <button type="button" class="layer-toggle active" data-layer="boundary">
-        <span class="dot"></span>행정구역 경계
-      </button>
+    <div id="control-panel">
+      <div class="panel-tabs">
+        <button type="button" class="panel-tab active" data-tab="layers">레이어</button>
+        <button type="button" class="panel-tab" data-tab="attributes">속성 검색</button>
+      </div>
+
+      <div class="panel-section active" data-section="layers">
+        <button type="button" class="layer-toggle active" data-layer="subwayLines">
+          <span class="dot"></span>지하철 노선
+        </button>
+        <button type="button" class="layer-toggle active" data-layer="subwayStations">
+          <span class="dot"></span>지하철 역
+        </button>
+        <button type="button" class="layer-toggle active" data-layer="boundary">
+          <span class="dot"></span>행정구역 경계
+        </button>
+      </div>
+
+      <div class="panel-section" data-section="attributes">
+        <select id="attribute-layer-select" disabled>
+          <option value="subwayLines">지하철 노선</option>
+        </select>
+
+        <input
+          type="text"
+          id="attribute-filter-input"
+          placeholder="이름으로 검색..."
+          autocomplete="off"
+        />
+
+        <div id="attribute-result-count"></div>
+
+        <div id="attribute-results"></div>
+      </div>
     </div>
 
     <div id="map"></div>

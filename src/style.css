@@ -12,15 +12,16 @@ html, body {
   right: 0;
 }
 
-#layer-panel {
+#control-panel {
   position: absolute;
   top: 16px;
   left: 16px;
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-width: 180px;
+  gap: 10px;
+  width: 280px;
+  max-height: calc(100vh - 32px);
   padding: 14px;
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -31,13 +32,46 @@ html, body {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-#layer-panel h3 {
-  margin: 0 0 2px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #888;
+.panel-tabs {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.panel-tab {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #999;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.panel-tab:hover {
+  color: #666;
+}
+
+.panel-tab.active {
+  background: rgba(0, 0, 0, 0.06);
+  color: #222;
+  font-weight: 700;
+}
+
+.panel-section {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.panel-section.active {
+  display: flex;
 }
 
 .layer-toggle {
@@ -93,14 +127,127 @@ html, body {
   background: #27ae60;
 }
 
+#attribute-layer-select {
+  padding: 6px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.03);
+  color: #666;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+#attribute-filter-input {
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+#attribute-filter-input:focus {
+  outline: none;
+  border-color: rgba(46, 134, 222, 0.5);
+  box-shadow: 0 0 0 3px rgba(46, 134, 222, 0.15);
+}
+
+#attribute-result-count {
+  font-size: 12px;
+  color: #999;
+}
+
+#attribute-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.attribute-empty {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+}
+
+.attribute-card {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.attribute-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.attribute-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2e86de;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.attribute-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222;
+}
+
+.attribute-row {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.attribute-key {
+  flex-shrink: 0;
+  min-width: 72px;
+  color: #999;
+}
+
+.attribute-value {
+  color: #333;
+  word-break: break-word;
+}
+
 @media (prefers-color-scheme: dark) {
-  #layer-panel {
+  #control-panel {
     background: rgba(30, 30, 32, 0.85);
     border-color: rgba(255, 255, 255, 0.1);
   }
 
-  #layer-panel h3 {
-    color: #aaa;
+  .panel-tabs {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .panel-tab {
+    color: #888;
+  }
+
+  .panel-tab:hover {
+    color: #ccc;
+  }
+
+  .panel-tab.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f0f0f0;
   }
 
   .layer-toggle {
@@ -117,5 +264,33 @@ html, body {
     background: rgba(255, 255, 255, 0.12);
     color: #f0f0f0;
     border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  #attribute-layer-select,
+  #attribute-filter-input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #eee;
+  }
+
+  #attribute-result-count {
+    color: #888;
+  }
+
+  .attribute-card {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .attribute-title {
+    color: #f0f0f0;
+  }
+
+  .attribute-key {
+    color: #888;
+  }
+
+  .attribute-value {
+    color: #ddd;
   }
 }

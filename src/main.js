@@ -5,6 +5,7 @@ import OSM from 'ol/source/OSM';
 import boundaryLayer from './layers/boundaryLayer.js';
 import subwayLinesLayer from './layers/subwayLinesLayer.js';
 import subwayStationsLayer from './layers/subwayStationsLayer.js';
+import initAttributePanel from './attributePanel.js';
 
 const layers = {
   osm: new TileLayer({       // 타일 이미지로 구성된 배경 레이어 생성
@@ -25,8 +26,8 @@ const map = new Map({
   })
 });
 
-//레이어 추가 삭제 
-document.querySelectorAll('#layer-panel .layer-toggle').forEach((button) => {
+//레이어 추가 삭제
+document.querySelectorAll('#control-panel .layer-toggle').forEach((button) => {
   button.addEventListener('click', () => {
     const isActive = button.classList.toggle('active');
     const layer = layers[button.dataset.layer];
@@ -37,3 +38,16 @@ document.querySelectorAll('#layer-panel .layer-toggle').forEach((button) => {
     }
   });
 });
+
+// 탭 클릭 시 해당 탭만 active로 만들고, 그에 맞는 섹션만 보이게
+document.querySelectorAll('.panel-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.panel-tab').forEach((t) => t.classList.remove('active'));
+    document.querySelectorAll('.panel-section').forEach((s) => s.classList.remove('active'));
+
+    tab.classList.add('active');
+    document.querySelector(`.panel-section[data-section="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+initAttributePanel(subwayLinesLayer);
