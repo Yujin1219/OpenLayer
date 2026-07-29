@@ -5,6 +5,8 @@ import OSM from 'ol/source/OSM';
 import boundaryLayer from './layers/boundaryLayer.js';
 import subwayLinesLayer from './layers/subwayLinesLayer.js';
 import subwayStationsLayer from './layers/subwayStationsLayer.js';
+import subwayStationsFeaturesSource from './layers/subwayStationsFeaturesSource.js';
+import boundaryFeaturesSource from './layers/boundaryFeaturesSource.js';
 import initAttributePanel from './attributePanel.js';
 
 const layers = {
@@ -26,6 +28,18 @@ const map = new Map({
   })
 });
 
+
+// 탭 클릭 시 해당 탭만 active로 만들고, 그에 맞는 섹션만 보이게
+document.querySelectorAll('.panel-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.panel-tab').forEach((t) => t.classList.remove('active'));
+    document.querySelectorAll('.panel-section').forEach((s) => s.classList.remove('active'));
+
+    tab.classList.add('active');
+    document.querySelector(`.panel-section[data-section="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
 //레이어 추가 삭제
 document.querySelectorAll('#control-panel .layer-toggle').forEach((button) => {
   button.addEventListener('click', () => {
@@ -39,15 +53,9 @@ document.querySelectorAll('#control-panel .layer-toggle').forEach((button) => {
   });
 });
 
-// 탭 클릭 시 해당 탭만 active로 만들고, 그에 맞는 섹션만 보이게
-document.querySelectorAll('.panel-tab').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.panel-tab').forEach((t) => t.classList.remove('active'));
-    document.querySelectorAll('.panel-section').forEach((s) => s.classList.remove('active'));
-
-    tab.classList.add('active');
-    document.querySelector(`.panel-section[data-section="${tab.dataset.tab}"]`).classList.add('active');
-  });
+// 속성 검색 패널
+initAttributePanel({
+  subwayLines: subwayLinesLayer.getSource(),
+  subwayStations: subwayStationsFeaturesSource,
+  boundary: boundaryFeaturesSource,
 });
-
-initAttributePanel(subwayLinesLayer);

@@ -1,25 +1,42 @@
-const SEARCH_PROPERTIES = ['name', 'name_en']; // 검색용
+const SEARCH_PROPERTIES = ['name', 'name_en', '역사명', '호선']; // 검색용
 
 let elements = null;
-let source = null;
+let sources = null;
+let currentSourceKey = null;
 let currentFilter = '';
 
-function initAttributePanel(layer) {
+function initAttributePanel(sourcesByKey) {
+  sources = sourcesByKey;
+
   elements = {
+    select: document.getElementById('attribute-layer-select'),
     input: document.getElementById('attribute-filter-input'),
     list: document.getElementById('attribute-results'),
     count: document.getElementById('attribute-result-count'),
   };
 
-  source = layer.getSource();
+  currentSourceKey = elements.select.value;
+
+  elements.select.addEventListener('change', () => {
+    currentSourceKey = elements.select.value;
+    currentFilter = '';
+    elements.input.value = '';
+    render();
+  });
 
   elements.input.addEventListener('input', (event) => {
     currentFilter = event.target.value.trim().toLowerCase();
     render();
   });
 
-  // 지도를 이동/확대할 때마다 bbox 전략으로 새로 불러오는 feature에 맞춰 다시 렌더링
-  source.on('featuresloadend', render);
+  // 각 source마다 로딩이 끝날 때 리스너를 걸어두되, 지금 선택된 source일 때만 다시 그림
+  Object.entries(sources).forEach(([key, source]) => {
+    source.on('featuresloadend', () => {
+      if (key === currentSourceKey) {
+        render();
+      }
+    });
+  });
 
   render();
 }
@@ -34,8 +51,9 @@ function matchesFilter(feature) {
 }
 
 function render() {
+  const source = sources[currentSourceKey];
   const allFeatures = source.getFeatures();
-  const matched = allFeatures.filter(matchesFilter); 
+  const matched = allFeatures.filter(matchesFilter);
 
   elements.count.textContent = currentFilter
     ? `${matched.length} / ${allFeatures.length}건`
@@ -43,7 +61,7 @@ function render() {
 
   if (allFeatures.length === 0) {
     elements.list.innerHTML =
-      '<p class="attribute-empty">지도를 이동하면 노선이 표시됩니다.</p>';
+      '<p class="attribute-empty">지도를 이동하면 표시됩니다.</p>';
     return;
   }
 
@@ -57,11 +75,11 @@ function render() {
 
 //카드
 function featureToCardHtml(feature) {
-  const geometryType = feature.getGeometry().getType().toLowerCase();
+  const geometryType = feature.getGeometry().getType().toLowerCase(); //도형 종류 :getGeometry
   const properties = feature.getProperties();
   delete properties.geometry; // 지오메트리 자체 삭제
-  console.log(properties)
-  const title = properties.name || '(이름 없음)';
+
+  const title = properties.name || properties.역사명 || '(이름 없음)';
 
   const rows = Object.entries(properties)
     .map(
