@@ -8,13 +8,12 @@ const subwayStationsSource = new TileWMS({
         LAYERS : 'chap2-workspace:seoul_subway_stations', 
         VERSION : '1.1.0',
         FORMAT: 'image/png',
-        TILED: true
     }
 });
 
 
-const subwayLineStationsLayer = new TileLayer({
+const subwayStationsLayer = new TileLayer({
     source: subwayStationsSource
 });
 
-export default subwayLineStationsLayer;
+export default subwayStationsLayer;
