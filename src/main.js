@@ -24,3 +24,16 @@ const map = new Map({
     zoom: 11 // 초기 줌 레벨 (숫자가 클수록 더 확대됨)
   })
 });
+
+//레이어 추가 삭제 
+document.querySelectorAll('#layer-panel .layer-toggle').forEach((button) => {
+  button.addEventListener('click', () => {
+    const isActive = button.classList.toggle('active');
+    const layer = layers[button.dataset.layer];
+    if (isActive) {
+      map.addLayer(layer);
+    } else {
+      map.removeLayer(layer);
+    }
+  });
+});

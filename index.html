@@ -10,9 +10,22 @@
 
   <body>
 
+    <div id="layer-panel">
+      <h3>레이어</h3>
+      <button type="button" class="layer-toggle active" data-layer="subwayLines">
+        <span class="dot"></span>지하철 노선
+      </button>
+      <button type="button" class="layer-toggle active" data-layer="subwayStations">
+        <span class="dot "></span>지하철 역
+      </button>
+      <button type="button" class="layer-toggle active" data-layer="boundary">
+        <span class="dot"></span>행정구역 경계
+      </button>
+    </div>
+
     <div id="map"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
-  
+
 </html>
