@@ -30,9 +30,9 @@ function initFeaturePopup(map, stationsSource) {
 
     // 클릭 좌표 기준으로 WMS GetFeatureInfo 요청 URL을 자동으로 조립
     const url = stationsSource.getFeatureInfoUrl(
-      event.coordinate,
-      view.getResolution(),
-      view.getProjection(),
+      event.coordinate, // 사용자가 클릭한 위치(좌표)
+      view.getResolution(), // 현재 해상도
+      view.getProjection(), // 좌표계
       { INFO_FORMAT: 'application/json' }
     );
 

@@ -10,28 +10,30 @@ import subwayStationsFeaturesSource from './layers/subwayStationsFeaturesSource.
 import boundaryFeaturesSource from './layers/boundaryFeaturesSource.js';
 import initAttributePanel from './attributePanel.js';
 import initFeaturePopup from './featurePopup.js';
+import subwayLinesStyle from './styles/subwayLinesStyle.js';
+import subwayLinesRandomStyle from './styles/subwayLinesRandomStyle.js';
 
 const layers = {
-  osm: new TileLayer({       // 타일 이미지로 구성된 배경 레이어 생성
-    source: new OSM(),        // 타일 소스로 OpenStreetMap(OSM) 사용
+  osm: new TileLayer({  
+    source: new OSM(),    
   }),
-  satellite: new TileLayer({  // 브이월드 위성영상 배경 레이어
+  satellite: new TileLayer({
     source: new XYZ({
       url: 'https://api.vworld.kr/req/wmts/1.0.0/90173D1E-EEFF-3350-964F-955C6FC31CFC/Satellite/{z}/{y}/{x}.jpeg',
     }),
-    visible: false,  // 기본은 OSM만 보이게, 배경지도 선택 시에만 켜짐
+    visible: false, 
   }),
-  midnight: new TileLayer({  // 브이월드 midnight 배경 레이어
+  midnight: new TileLayer({ 
     source: new XYZ({
       url: 'https://api.vworld.kr/req/wmts/1.0.0/90173D1E-EEFF-3350-964F-955C6FC31CFC/midnight/{z}/{y}/{x}.png',
     }),
-    visible: false,  // 기본은 OSM만 보이게, 배경지도 선택 시에만 켜짐
+    visible: false,
   }),
-  hybrid: new TileLayer({  // 브이월드 라벨(도로/지명) 오버레이, 위성지도 위에 겹쳐서 씀
+  hybrid: new TileLayer({  
     source: new XYZ({
       url: 'https://api.vworld.kr/req/wmts/1.0.0/90173D1E-EEFF-3350-964F-955C6FC31CFC/Hybrid/{z}/{y}/{x}.png',
     }),
-    visible: true,  // 기본은 꺼진 상태, 토글 버튼으로 켬
+    visible: true,
   }),
   subwayLines: subwayLinesLayer,
   subwayStations: subwayStationsLayer,
@@ -89,3 +91,8 @@ initAttributePanel({
 
 // 지도 클릭 시 역 정보 팝업
 initFeaturePopup(map, subwayStationsLayer.getSource());
+
+// 노선 색 랜덤 변경 체크박스
+document.getElementById('random-color-checkbox').addEventListener('change', (event) => {
+  subwayLinesLayer.setStyle(event.target.checked ? subwayLinesRandomStyle : subwayLinesStyle);
+});

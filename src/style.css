@@ -123,6 +123,16 @@ html, body {
   background: #2e86de;
 }
 
+.style-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+}
+
 .layer-toggle[data-layer="boundary"] .dot {
   background: #27ae60;
 }
