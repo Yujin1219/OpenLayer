@@ -127,7 +127,8 @@ html, body {
   background: #27ae60;
 }
 
-#attribute-layer-select {
+#attribute-layer-select,
+#basemap-select {
   padding: 6px 8px;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 8px;
@@ -227,7 +228,59 @@ html, body {
   word-break: break-word;
 }
 
+#feature-popup {
+  position: absolute;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 10px 24px 10px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  bottom: 12px;
+  left: -50%;
+  transform: translateX(-50%);
+}
+
+#feature-popup-closer {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+}
+
+#feature-popup-content div {
+  padding: 2px 0;
+  color: #333;
+  word-break: break-word;
+}
+
+#feature-popup-content b {
+  color: #666;
+  margin-right: 4px;
+}
+
 @media (prefers-color-scheme: dark) {
+  #feature-popup {
+    background: #26262a;
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #feature-popup-content div {
+    color: #ddd;
+  }
+
+  #feature-popup-content b {
+    color: #999;
+  }
+
   #control-panel {
     background: rgba(30, 30, 32, 0.85);
     border-color: rgba(255, 255, 255, 0.1);
@@ -267,6 +320,7 @@ html, body {
   }
 
   #attribute-layer-select,
+  #basemap-select,
   #attribute-filter-input {
     background: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.1);

@@ -17,6 +17,14 @@
       </div>
 
       <div class="panel-section active" data-section="layers">
+        <select id="basemap-select">
+          <option value="osm" selected>일반 (OSM)</option>
+          <option value="satellite">위성영상</option>
+          <option value="midnight">야간 (Dark)</option>
+        </select>
+          <button type="button" class="layer-toggle" data-layer="hybrid">
+          <span class="dot"></span>Hybrid 지도
+        </button>
         <button type="button" class="layer-toggle active" data-layer="subwayLines">
           <span class="dot"></span>지하철 노선
         </button>
@@ -46,6 +54,11 @@
 
         <div id="attribute-results"></div>
       </div>
+    </div>
+
+    <div id="feature-popup">
+      <button type="button" id="feature-popup-closer">&times;</button>
+      <div id="feature-popup-content"></div>
     </div>
 
     <div id="map"></div>
